@@ -1,0 +1,1163 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Le Collecteur de Sons Oubliés — parabole, 5 rues</title>
+<meta name="description" content="Parabole en main, capte le tintement d'une tasse, le ronron lointain, recompose une rue entière. 5 rues, 3 sons cachés par rue — vise, filtre le bruit, capture.">
+<meta property="og:title" content="Le Collecteur de Sons Oubliés">
+<meta property="og:description" content="Parabole en main, capte le tintement d'une tasse, le ronron lointain, recompose une rue entière.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://random.plagnito.com/a/forgotten-sound-collector/">
+<meta name="theme-color" content="#1e293b">
+<link rel="canonical" href="https://random.plagnito.com/a/forgotten-sound-collector/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%99%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<meta name="robots" content="noindex">
+<style>
+  :root{--ink:#1e293b;--paper:#0f172a;--muted:#94a3b8;--line:#334155;--ac:#38bdf8;--ac2:#0ea5e9;--gold:#f59e0b;--ok:#22d3ee}
+  *{box-sizing:border-box} html,body{height:100%}
+  body{margin:0;background:linear-gradient(180deg,#0f172a 0%,#1e293b 48%,#334155 100%);color:#e2e8f0;font-family: ui-sans-system,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;overflow-x:hidden}
+  header{max-width:980px;margin:14px auto 8px;padding:10px 12px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:linear-gradient(180deg,#1e293bcc,#0f172acc);border:1px solid #334155;border-radius:16px;box-shadow:0 8px 24px #0004;backdrop-filter: blur(6px)}
+  .brand{display:flex;align-items:center;gap:10px;min-width:0}
+  .brand .emoji{font-size:26px;filter:drop-shadow(0 2px 6px #0006)}
+  .brand h1{margin:0;font-size:17px;color:#f8fafc;white-space:nowrap}
+  .brand p{margin:0;color:#94a3b8;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  @media(max-width:680px){.brand p{display:none}.brand h1{font-size:15px}}
+  .meta{flex:1;min-width:200px;max-width:380px}
+  .meta .title{font-size:12px;color:#7dd3fc;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+  .meta .sub{font-size:11px;color:#94a3b8;margin-top:1px;min-height:13px}
+  .prog{height:9px;background:#0f172a;border:1px solid #334155;border-radius:999px;overflow:hidden;margin-top:7px;position:relative}
+  .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#0ea5e9,#22d3ee 60%,#f59e0b);transition:width .4s cubic-bezier(.22,.8,.3,1)}
+  .prog span{position:absolute;inset:0;display:grid;place-items:center;font-size:10px;color:#e0f2fe;font-weight:800}
+  .actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  .btn{appearance:none;border:1px solid #334155;background:linear-gradient(180deg,#1e293b,#0f172a);color:#e2e8f0;padding:7px 11px;border-radius:999px;font-size:12px;font-weight:700;cursor:pointer;transition:.15s;user-select:none}
+  .btn:hover{transform:translateY(-1px);border-color:#475569;box-shadow:0 6px 14px #0003}
+  .btn.primary{background:linear-gradient(180deg,#0ea5e9,#0284c7);color:#f0f9ff;border-color:#0284c7;box-shadow:0 6px 16px #0ea5e935}
+  .btn.ghost{background:transparent}
+  .btn.small{padding:5px 9px;font-size:11px}
+  .btn:focus-visible{outline:2px solid #38bdf8;outline-offset:2px}
+  .btn.active{border-color:#38bdf8;box-shadow:0 0 0 2px #38bdf822, 0 6px 14px #0003;color:#7dd3fc}
+  #wrap{max-width:980px;margin:0 auto;padding:0 12px 16px}
+  #board{background:linear-gradient(180deg,#1e293b 0%,#0f172a 100%);border:1px solid #334155;border-radius:16px;overflow:hidden;box-shadow:0 16px 36px #0004;position:relative}
+  #canvasWrap{position:relative;aspect-ratio:900/580;max-height:min(66vh,640px);background:#0f172a}
+  canvas{width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
+  @media(max-width:640px){#canvasWrap{aspect-ratio:4/3.4}}
+  #overlay{position:absolute;inset:0;display:grid;place-items:center;padding:16px;pointer-events:none}
+  .card{pointer-events:auto;background:linear-gradient(180deg,#1e293bf5,#0f172af2);border:1px solid #334155;border-radius:16px;padding:16px 14px;max-width:560px;width:100%;box-shadow:0 18px 44px #0006;backdrop-filter: blur(8px);text-align:center;animation:pop .36s cubic-bezier(.22,.8,.3,1);color:#e2e8f0}
+  @keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)} to{opacity:1;transform:none}}
+  .card h2{margin:2px 0 6px;font-size:20px;color:#f8fafc}
+  .card p{margin:0;color:#cbd5e1;line-height:1.5;font-size:13px}
+  .card .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+  .hint{font-size:11px;color:#94a3b8;margin-top:8px}
+  .badge{display:inline-flex;align-items:center;gap:6px;padding:3px 8px;border-radius:999px;background:#0f172a;border:1px solid #334155;color:#7dd3fc;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+  #hud{position:absolute;left:8px;right:8px;top:8px;display:flex;justify-content:space-between;gap:8px;pointer-events:none;font-size:11px}
+  #hud .chip{pointer-events:auto;background:#0f172add;border:1px solid #334155;border-radius:999px;padding:5px 9px;display:flex;align-items:center;gap:7px;box-shadow:0 4px 12px #0003;backdrop-filter: blur(4px);color:#e2e8f0}
+  #hud .chip b{color:#7dd3fc}
+  #hud .chip .dot{width:7px;height:7px;border-radius:50%;background:#475569;display:inline-block}
+  #hud .chip .dot.live{background:#22d3ee;box-shadow:0 0 6px #22d3ee88}
+  #spectroLabel{position:absolute;left:50%;top:8px;transform:translateX(-50%);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#64748b;background:#0f172acc;border:1px solid #334155;padding:2px 6px;border-radius:999px;pointer-events:none}
+  #herbier{position:fixed;inset:0;background:#0f172a66;backdrop-filter: blur(7px);display:none;place-items:center;padding:14px;z-index:20}
+  #herbier.open{display:grid}
+  .sheet{background:linear-gradient(180deg,#1e293b,#0f172a);border:1px solid #334155;border-radius:16px;max-width:780px;width:100%;max-height:88vh;overflow:auto;box-shadow:0 22px 54px #0006;animation:pop .26s ease;color:#e2e8f0}
+  .sheet header{margin:0;padding:12px 14px;border:none;border-bottom:1px solid #334155;background:transparent;box-shadow:none;border-radius:0}
+  .sheet header h3{margin:0;font-size:15px;color:#f8fafc}
+  .grid{display:grid;grid-template-columns: repeat(auto-fill,minmax(210px,1fr));gap:10px;padding:12px}
+  .tile{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:10px;text-align:left;transition:.2s;position:relative;overflow:hidden}
+  .tile.done{border-color:#38bdf8;box-shadow:0 6px 16px #38bdf812;background:linear-gradient(180deg,#1e293b,#0f172a)}
+  .tile .thumb{height:72px;border-radius:8px;background:linear-gradient(180deg,#1e293b,#0f172a);border:1px solid #334155;display:flex;align-items:center;justify-content:center;gap:8px;overflow:hidden;position:relative}
+  .tile h4{margin:7px 0 2px;font-size:13px;color:#f8fafc}
+  .tile p{margin:0;color:#94a3b8;font-size:11px;line-height:1.35}
+  .tile .tag{font-size:10px;color:#7dd3fc;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+  footer{max-width:980px;margin:8px auto 14px;padding:0 12px;color:#94a3b8;font-size:10px;display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between}
+  footer kbd{border:1px solid #334155;background:#1e293b;border-bottom-width:2px;padding:1px 5px;border-radius:6px;font-size:10px;color:#e2e8f0}
+  .toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%) translateY(12px);background:#0f172a;border:1px solid #334155;color:#e2e8f0;padding:7px 11px;border-radius:999px;font-size:11px;opacity:0;pointer-events:none;transition:.28s;z-index:50;box-shadow:0 10px 22px #0004;max-width:92vw;text-align:center}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  @media (prefers-reduced-motion: reduce){ *{animation:none !important;transition:none !important} }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="emoji" aria-hidden="true">🎙️</div>
+    <div>
+      <h1>Le Collecteur de Sons Oubliés</h1>
+      <p>Parabole & rues — capte l'inaudible</p>
+    </div>
+  </div>
+  <div class="meta">
+    <div class="title" id="titleEl">Rue — 0/5 recomposées</div>
+    <div class="sub" id="subEl">Balaie la rue à la parabole</div>
+    <div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="progBar"></i><span id="progText">0%</span></div>
+  </div>
+  <div class="actions">
+    <button class="btn small" id="btnHerbier" aria-label="Collection (H)">Collection <span id="herbCount" style="opacity:.7">(0/15)</span></button>
+    <button class="btn small ghost" id="btnHelp" aria-label="Aide">?</button>
+    <button class="btn small ghost" id="btnFilter" aria-label="Filtre anti-bruit (F)">⛶ Filtre</button>
+    <button class="btn small ghost" id="btnMute" aria-label="Son">🔊</button>
+    <button class="btn small ghost" id="btnReset" aria-label="Recommencer">↺</button>
+  </div>
+</header>
+
+<div id="wrap">
+  <div id="board">
+    <div id="canvasWrap">
+      <canvas id="c" width="900" height="580" aria-label="Rue à la parabole — vise et capte les sons"></canvas>
+      <div id="spectroLabel" aria-hidden="true">spectrogramme · WebAudio synth</div>
+      <div id="hud" aria-hidden="true">
+        <div class="chip"><span class="dot" id="liveDot"></span> <span id="sigText">signal 0%</span> <b id="scoreEl">0</b> sons</div>
+        <div class="chip" id="streetChip">Rue 1/5</div>
+        <div class="chip"><span id="captEl">0/3</span> captés · <span id="tryEl">0 essais</span></div>
+      </div>
+      <div id="overlay" aria-live="polite"></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div>
+    <kbd>Souris</kbd> viser &nbsp; <kbd>← →</kbd> fin &nbsp; <kbd>Espace</kbd> capturer &nbsp; <kbd>F</kbd> filtre &nbsp; <kbd>H</kbd> collection &nbsp; <kbd>M</kbd> son &nbsp; <kbd>1-5</kbd> rue
+  </div>
+  <div style="opacity:.7">Sauvegarde auto · <span id="saveInfo">mémoire locale</span> · <span id="capInfo"></span></div>
+</footer>
+
+<div id="herbier" aria-hidden="true">
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="Collection de sons">
+    <header>
+      <div>
+        <h3>Collection — 5 rues × 3 sons = 15 fragments</h3>
+        <div style="color:#94a3b8;font-size:11px">Chaque rue cache trois sons. Pointe la parabole, lis le spectrogramme, capte quand le signal crête. Le filtre resserre le cône.</div>
+      </div>
+      <button class="btn small" id="btnCloseHerbier">Fermer</button>
+    </header>
+    <div class="grid" id="herbGrid"></div>
+    <div style="padding:0 12px 12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <button class="btn small ghost" id="btnExport">Copier sauvegarde</button>
+      <button class="btn small ghost" id="btnClear">Effacer progression</button>
+      <span id="lbInfo" style="font-size:11px;color:#94a3b8"></span>
+      <span style="margin-left:auto;font-size:11px;color:#94a3b8"><kbd>Échap</kbd> fermer</span>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+'use strict';
+const $=s=>document.getElementById(s);
+const c=$('c'), g=c.getContext('2d');
+const overlay=$('overlay'), toastEl=$('toast');
+const progBar=$('progBar'), progText=$('progText'), titleEl=$('titleEl'), subEl=$('subEl');
+const scoreEl=$('scoreEl'), streetChip=$('streetChip'), captEl=$('captEl'), tryEl=$('tryEl'), sigText=$('sigText'), liveDot=$('liveDot');
+const saveInfo=$('saveInfo'), capInfo=$('capInfo'), herbCount=$('herbCount');
+
+let toastT=null;
+function toast(m,ms=2400){ toastEl.textContent=m; toastEl.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=> toastEl.classList.remove('show'), ms); }
+
+// --- Atlas v2 ----------------------------------------------------------
+let atlas=null, caps={progression:false, identite:false, classement:false, memoire:true};
+function readAtlas(){ try{ if(window.atlasJeu){ atlas=window.atlasJeu; caps=atlas.capacites||caps; return true; } }catch{} return false; }
+readAtlas();
+let atlasTries=0; const atlasTimer=setInterval(()=>{ if(readAtlas()){ refreshCap(); clearInterval(atlasTimer);} else if(++atlasTries>20) clearInterval(atlasTimer); },130);
+window.addEventListener('message', e=>{ if(e&&e.data&&(e.data.type==='atlasJeu:ready'||e.data.atlasJeu)){ readAtlas(); refreshCap(); } });
+function refreshCap(){
+  const hp=!!caps.progression, hc=!!caps.classement, hi=!!caps.identite;
+  capInfo.textContent = hp?'progression · compte':'mémoire locale';
+  if(hc) capInfo.textContent+=' · classement';
+  if(hi && atlas && atlas.identite && atlas.identite.pseudo) capInfo.textContent+=' · '+atlas.identite.pseudo;
+  if(hp) saveInfo.textContent='progression · compte Atlas';
+  const lb=$('lbInfo'); if(lb) lb.textContent = hc ? 'Classement actif — envoi à chaque rue recomposée.' : 'Progression locale — sons en mémoire.';
+}
+refreshCap();
+
+// --- Save --------------------------------------------------------------
+const LS_KEY='forgotten-sound-collector-v1';
+function defaultSave(){ return { bestScore:0, rues:[0,0,0,0,0], seenIntro:false, tries:0, curRue:0 }; }
+function loadSave(){
+  try{ if(atlas && typeof atlas.charger==='function'){ const d=atlas.charger(); if(d && typeof d==='object' && Object.keys(d).length) return {...defaultSave(), ...d}; } }catch{}
+  try{ const raw=localStorage.getItem(LS_KEY); if(raw) return {...defaultSave(), ...JSON.parse(raw)}; }catch{}
+  return defaultSave();
+}
+function saveSave(s){
+  try{ localStorage.setItem(LS_KEY, JSON.stringify(s)); }catch{}
+  try{ if(atlas && typeof atlas.sauver==='function') atlas.sauver(s); }catch{}
+}
+let SAVE=loadSave();
+if(readAtlas()){ try{ const d=atlas.charger(); if(d && Array.isArray(d.rues) && d.rues.join(',').length > SAVE.rues.join(',').length) SAVE={...SAVE,...d}; }catch{} }
+
+// --- Audio -------------------------------------------------------------
+let AC=null, muted=false;
+try{ if(localStorage.getItem('forgotten-mute')==='1') muted=true; }catch{}
+function ensureAC(){ if(AC) return AC; try{ AC=new (window.AudioContext||window.webkitAudioContext)(); }catch{} return AC; }
+function tone(f,dur=0.14,type='sine',gain=0.11,when=0){ if(muted||!AC) return; try{ const o=AC.createOscillator(), gg=AC.createGain(); o.type=type; o.frequency.value=f; gg.gain.value=gain; o.connect(gg).connect(AC.destination); const t=AC.currentTime+when; gg.gain.setValueAtTime(gain,t); gg.gain.exponentialRampToValueAtTime(0.0001,t+dur); o.start(t); o.stop(t+dur+0.02);}catch{} }
+function sfxCapture(){ ensureAC(); tone(520,0.12,'sine',0.14); tone(780,0.12,'sine',0.09,0.07); tone(1040,0.16,'triangle',0.07,0.12); }
+function sfxFail(){ ensureAC(); tone(140,0.18,'sawtooth',0.07); tone(110,0.20,'triangle',0.05,0.06); }
+function sfxStreet(){ ensureAC(); [0,4,7,12].forEach((st,j)=> tone(220*Math.pow(2,st/12),0.28,'sine',0.10, j*0.08)); }
+function sfxTick(){ ensureAC(); tone(620,0.06,'square',0.04); }
+if(muted) $('btnMute').textContent='🔇';
+
+// continuous oscillators per rue
+let oscillators=[];
+function clearOsc(){
+  try{ oscillators.forEach(o=>{ try{o.osc.stop()}catch{} try{o.gain.disconnect()}catch{} }); }catch{}
+  oscillators=[];
+}
+function initOscForRue(){
+  clearOsc(); if(muted) return; const ac=ensureAC(); if(!ac) return;
+  const sounds = RUES[rueIdx].sounds;
+  sounds.forEach((snd,i)=>{
+    try{
+      const o=ac.createOscillator(), gg=ac.createGain();
+      o.type=snd.type||'sine';
+      o.frequency.value=snd.freq;
+      gg.gain.value=0;
+      // add subtle filter for noise-like sounds
+      o.connect(gg).connect(ac.destination);
+      o.start();
+      oscillators.push({osc:o,gain:gg, baseFreq:snd.freq});
+    }catch{}
+  });
+}
+function updateAudioGains(){
+  if(!AC || muted || !oscillators.length) return;
+  if(AC.state==='suspended') return;
+  for(let i=0;i<sources.length;i++){
+    const src=sources[i];
+    const oscEntry=oscillators[i];
+    if(!oscEntry) continue;
+    if(src.found){ oscEntry.gain.gain.setTargetAtTime(0, AC.currentTime, 0.06); continue; }
+    const info=signalForSource(src);
+    let target = info.signal * 0.16; // max
+    if(filterOn){
+      if(info.signal <0.42) target*=0.22;
+      else if(info.signal <0.65) target*=0.65;
+    }
+    // add faint wind when no signal? keep floor low
+    if(info.signal<0.04) target=0;
+    try{ oscEntry.gain.gain.setTargetAtTime(target, AC.currentTime, 0.07); }catch{}
+  }
+}
+
+// --- Rue definitions ---------------------------------------------------
+const RUES = [
+  { id:'tasses', name:'Rue des Tasses', sub:'6h12 — vapeur & porcelaine', color:'#f59e0b', sounds:[
+    {id:'tasse', name:'Tintement de tasse', short:'Tasse', emoji:'☕', freq: 540, type:'sine', desc:'Fêlure claire sur le bord'},
+    {id:'cuillere', name:'Cuillère qui tinte', short:'Cuillère', emoji:'🥄', freq: 720, type:'triangle', desc:'Tour sourd, sucre au fond'},
+    {id:'bouilloire', name:'Bouilloire — souffle', short:'Bouilloire', emoji:'♨️', freq: 220, type:'sawtooth', desc:'Vapeur qui siffle bas'},
+  ]},
+  { id:'ronron', name:'Rue du Ronron', sub:'Brume — un chat quelque part', color:'#38bdf8', sounds:[
+    {id:'ronron', name:'Ronron lointain', short:'Ronron', emoji:'🐈', freq: 98, type:'sine', desc:'Vibration grave, fenêtre 2e'},
+    {id:'miaulement', name:'Miaulement étouffé', short:'Miaulement', emoji:'🐾', freq: 560, type:'triangle', desc:'Appel bref, rideau tiré'},
+    {id:'gouttiere', name:'Griffe sur gouttière', short:'Gouttière', emoji:'🌙', freq: 180, type:'square', desc:'Métal qui vibre, au-dessus'},
+  ]},
+  { id:'volets', name:'Rue des Volets', sub:'14h — bois qui travaille', color:'#a3e635', sounds:[
+    {id:'volet', name:'Volet qui grince', short:'Volet', emoji:'🪟', freq: 150, type:'sawtooth', desc:'Bois sec, charnière fatiguée'},
+    {id:'ballon', name:'Ballon qui rebondit', short:'Ballon', emoji:'⚽', freq: 330, type:'sine', desc:'Rebond sourd, cour intérieure'},
+    {id:'radio', name:'Radio lointaine', short:'Radio', emoji:'📻', freq: 840, type:'triangle', desc:'Voix brouillée, fenêtre entrouverte'},
+  ]},
+  { id:'marche', name:'Rue du Marché oublié', sub:'Marché désert — étals vides', color:'#fb7185', sounds:[
+    {id:'caisse', name:'Clapet de caisse', short:'Caisse', emoji:'🧺', freq: 260, type:'square', desc:'Ressort métallique, stand 3'},
+    {id:'paves', name:'Pas sur pavés', short:'Pas', emoji:'👞', freq: 115, type:'sine', desc:'Semelle, pavés humides'},
+    {id:'enfant', name:'Cri d’enfant au loin', short:'Cri', emoji:'🪁', freq: 480, type:'triangle', desc:'Rire qui s’éteint, ruelle'},
+  ]},
+  { id:'pluie', name:'Rue de la Pluie sur zinc', sub:'Soir — gouttes, tram au loin', color:'#94a3b8', sounds:[
+    {id:'goutte', name:'Goutte sur zinc', short:'Goutte', emoji:'💧', freq: 880, type:'sine', desc:'Cloc régulier, gouttière'},
+    {id:'gouttiere2', name:'Vent en gouttière', short:'Vent', emoji:'🍃', freq: 110, type:'sawtooth', desc:'Souffle qui s’engouffre'},
+    {id:'tram', name:'Tramway lointain', short:'Tram', emoji:'🚋', freq: 72, type:'sine', desc:'Grondement grave, rails mouillés'},
+  ]},
+];
+
+// --- Seeded RNG for deterministic source placement --------------------
+function mulberry32(a){ return function(){ let t=a+=0x6D2B79F5; t=Math.imul(t ^ t>>>15, t|1); t^=t+Math.imul(t ^ t>>>7, t|61); return ((t ^ t>>>14)>>>0)/4294967296; }; }
+
+// --- State -------------------------------------------------------------
+let W=900, H=580, DPR=Math.min(2, window.devicePixelRatio||1);
+let rueIdx = Math.min(4, Math.max(0, SAVE.curRue||0));
+// ensure rueIdx points to first unfinished if save indicates progress but curRue outdated
+if(SAVE.rues.every(v=>v===3)) rueIdx=4; else if(SAVE.rues[rueIdx]===3){
+  let nxt=SAVE.rues.findIndex(v=>v<3); if(nxt!==-1) rueIdx=nxt;
+}
+let sources=[], parabole={x:W/2,y:H-46,angle:0,targetAngle:0}, filterOn=false;
+let bursts=[], tries=SAVE.tries||0, score=SAVE.bestScore||0, paused=false, lastT=0, captureCooldown=0, bestSig=0;
+let spectroHistory=[]; // array of columns (each column is Float32Array bins)
+const SPEC_BINS=36, SPEC_COLS=64;
+let keyLeft=false, keyRight=false;
+let streetAnim=0;
+
+function generateSourcesForRue(idx){
+  const rng=mulberry32(idx*9999+ 20260830);
+  const defs=RUES[idx].sounds;
+  const out=[];
+  for(let i=0;i<3;i++){
+    // place within road trapezoid interior approx: x in [roadLeft+30, roadRight-30], y in [130, H-170]
+    // But for simplicity use uniform in canvas center
+    let x,y,tries2=0;
+    do{
+      x= 90 + rng()*(W-180);
+      y= 110 + rng()*(H-260); // 110 .. 320
+      // avoid too close to parabole center?
+      tries2++;
+      let ok=true;
+      for(let j=0;j<out.length;j++){ if(Math.hypot(x-out[j].x,y-out[j].y)<90) ok=false; }
+      if(ok) break;
+    } while(tries2<20);
+    out.push({x,y, def:defs[i], idx:i, found:false, pulse: rng()*Math.PI*2 });
+  }
+  // mark found from save: SAVE.rues[idx] counts captured? But need per-sound granularity. We'll store SAVE.rues as counts, but also need which sounds captured. For simplicity, we store per-rue captured count, and on load we randomly mark that many as found.
+  // To make persistent per sound, we store SAVE.ruesDetail as array of booleans per rue if needed.
+  // Fallback: if save has ruesDetail, use it; otherwise distribute.
+  if(SAVE.ruesDetail && Array.isArray(SAVE.ruesDetail[idx])){
+    for(let i=0;i<3;i++) out[i].found = !!SAVE.ruesDetail[idx][i];
+  } else {
+    let cnt=SAVE.rues[idx]||0;
+    for(let i=0;i<3;i++) out[i].found = i < cnt; // first cnt marked found (deterministic enough)
+  }
+  return out;
+}
+
+function ensureSaveDetail(){
+  if(!SAVE.ruesDetail) SAVE.ruesDetail = RUES.map((_,i)=> [false,false,false]);
+  // sync from counts if missing detail
+  for(let i=0;i<5;i++){
+    if(!SAVE.ruesDetail[i]) SAVE.ruesDetail[i]=[false,false,false];
+    let cnt=SAVE.rues[i]||0;
+    // if detail empty and cnt>0, mark first cnt true
+    let detailCnt=SAVE.ruesDetail[i].filter(Boolean).length;
+    if(detailCnt!==cnt && detailCnt===0 && cnt>0){
+      for(let k=0;k<3;k++) SAVE.ruesDetail[i][k]= k < cnt;
+    }
+  }
+}
+ensureSaveDetail();
+sources=generateSourcesForRue(rueIdx);
+if(SAVE.bestScore==null) SAVE.bestScore= SAVE.rues.reduce((a,b)=>a+b,0);
+score=SAVE.bestScore;
+
+function saveProgress(){
+  // update SAVE.rues and detail from sources for current rue
+  ensureSaveDetail();
+  let cnt=0;
+  for(let i=0;i<3;i++){ SAVE.ruesDetail[rueIdx][i]= sources[i].found; if(sources[i].found) cnt++; }
+  SAVE.rues[rueIdx]=cnt;
+  SAVE.bestScore = SAVE.rues.reduce((a,b)=>a+b,0);
+  score=SAVE.bestScore;
+  SAVE.tries=tries;
+  SAVE.curRue=rueIdx;
+  saveSave(SAVE);
+}
+
+function loadRue(idx){
+  rueIdx = Math.max(0,Math.min(4,idx));
+  sources=generateSourcesForRue(rueIdx);
+  parabole.targetAngle=0; parabole.angle=0;
+  bursts=[];
+  spectroHistory=[];
+  for(let i=0;i<SPEC_COLS;i++) spectroHistory.push(new Float32Array(SPEC_BINS));
+  bestSig=0; captureCooldown=0;
+  SAVE.curRue=rueIdx; saveSave(SAVE);
+  initOscForRue();
+  updateHeader();
+  toast(`${RUES[rueIdx].name} — ${RUES[rueIdx].sub}`);
+  hideOverlayIfNotWin();
+}
+function hideOverlayIfNotWin(){ if(!sources.every(s=>s.found)) hideOverlay(); }
+
+function signalForSource(src){
+  if(src.found) return {signal:0,diff:Math.PI,dist:0,angToSource:0};
+  const dx=src.x - parabole.x;
+  const dy=src.y - parabole.y; // negative upward
+  const angTo = Math.atan2(dx, -dy); // 0 up
+  let diff=Math.abs(angTo - parabole.angle);
+  // normalize shortest
+  diff = Math.abs(((angTo - parabole.angle + Math.PI) % (2*Math.PI)) - Math.PI);
+  // handle case above approximation fails due to atan2 wrap (rare)
+  const cone = filterOn ? 0.42 : 0.62; // ~24° vs 35°
+  let angFactor = Math.max(0, 1 - diff/cone);
+  // cubic for sharper
+  angFactor = Math.pow(angFactor, 1.35);
+  const dist=Math.hypot(dx, dy);
+  const maxDist=Math.hypot(W, H)*0.75;
+  const distFactor = 0.78 + 0.22 * Math.max(0, 1 - dist/maxDist);
+  const signal = angFactor * distFactor;
+  return {signal,diff,dist,angToSource:angTo};
+}
+function bestSignalInfo(){
+  let best=null, bestSigLocal=-1, bestSrc=null;
+  for(const s of sources){
+    if(s.found) continue;
+    const info=signalForSource(s);
+    if(info.signal > bestSigLocal){ bestSigLocal=info.signal; best=info; bestSrc=s; }
+  }
+  return {info:best, src:bestSrc, value:bestSigLocal>=0?bestSigLocal:0};
+}
+
+// --- Header & HUD ------------------------------------------------------
+function updateHeader(){
+  const totalCaptured = SAVE.rues.reduce((a,b)=>a+b,0);
+  const doneRues = SAVE.rues.filter(v=>v===3).length;
+  progBar.style.width=(doneRues/5*100).toFixed(1)+'%';
+  progText.textContent=Math.round(doneRues/5*100)+'%';
+  progBar.parentElement.setAttribute('aria-valuenow', String(Math.round(doneRues/5*100)));
+  titleEl.textContent = doneRues===5 ? '5/5 rues — ville recomposée' : `Rue ${rueIdx+1}/5 — ${RUES[rueIdx].name}`;
+  subEl.textContent = sources.filter(s=>!s.found).length===0 ? 'Rue recomposée — bande prête' : RUES[rueIdx].sub + ` · ${sources.filter(s=>s.found).length}/3 sons`;
+  scoreEl.textContent=String(totalCaptured);
+  captEl.textContent=`${sources.filter(s=>s.found).length}/3`;
+  streetChip.textContent=`Rue ${rueIdx+1}/5 — ${RUES[rueIdx].short||RUES[rueIdx].name}`;
+  tryEl.textContent=`${tries} essais`;
+  herbCount.textContent=`(${totalCaptured}/15)`;
+}
+
+// --- Input -------------------------------------------------------------
+function getCanvasPos(e){
+  const rect=c.getBoundingClientRect();
+  const sx=c.width/rect.width, sy=c.height/rect.height;
+  const cx=e.touches? e.touches[0].clientX : e.clientX;
+  const cy=e.touches? e.touches[0].clientY : e.clientY;
+  return {x:(cx-rect.left)*sx/DPR, y:(cy-rect.top)*sy/DPR};
+}
+function setParaboleFromPointer(x,y){
+  const dx=x - parabole.x;
+  const dy=y - parabole.y;
+  // only if pointer is above parabole (y < parabole.y - 10)
+  const ang=Math.atan2(dx, -(dy));
+  const deg=ang*180/Math.PI;
+  const clampDeg= Math.max(-74, Math.min(74, deg));
+  parabole.targetAngle = clampDeg*Math.PI/180;
+}
+
+let isDragging=false;
+c.addEventListener('mousedown', e=>{
+  e.preventDefault(); ensureAC(); if(AC && AC.state==='suspended') AC.resume();
+  isDragging=true;
+  const p=getCanvasPos(e);
+  setParaboleFromPointer(p.x,p.y);
+  c.setPointerCapture?.(e.pointerId);
+});
+c.addEventListener('mousemove', e=>{
+  if(isDragging){
+    const p=getCanvasPos(e);
+    setParaboleFromPointer(p.x,p.y);
+  } else {
+    // hover feedback: subtle
+    const p=getCanvasPos(e);
+    // if mouse above parabole, show faint aiming
+    if(p.y < parabole.y-30){
+      const dx=p.x - parabole.x, dy=p.y - parabole.y;
+      const ang=Math.atan2(dx, -(dy));
+      // just for cursor? not needed
+    }
+  }
+});
+c.addEventListener('mouseup', e=>{ isDragging=false; });
+c.addEventListener('mouseleave', ()=>{ isDragging=false; });
+c.addEventListener('touchstart', e=>{
+  const p=getCanvasPos(e);
+  // only if touch near bottom? allow anyway
+  isDragging=true; ensureAC(); if(AC && AC.state==='suspended') AC.resume();
+  setParaboleFromPointer(p.x,p.y);
+  e.preventDefault();
+},{passive:false});
+c.addEventListener('touchmove', e=>{
+  if(isDragging){
+    const p=getCanvasPos(e);
+    setParaboleFromPointer(p.x,p.y);
+    e.preventDefault();
+  }
+},{passive:false});
+c.addEventListener('touchend', e=>{ isDragging=false; e.preventDefault(); });
+
+window.addEventListener('keydown', e=>{
+  const k=e.key.toLowerCase();
+  if(k==='arrowleft' || k==='a' || k==='q'){ keyLeft=true; e.preventDefault(); }
+  if(k==='arrowright' || k==='d' || k==='e'){ keyRight=true; e.preventDefault(); }
+  if(k===' '){
+    e.preventDefault(); attemptCapture();
+  }
+  if(k==='f'){ toggleFilter(); }
+  if(k==='m'){ toggleMute(); }
+  if(k==='h'){ toggleHerbier(); }
+  if(k==='r'){ resetRue(); }
+  if(k>='1'&&k<='5'){ loadRue(parseInt(k,10)-1); }
+  if(k==='escape' && $('herbier').classList.contains('open')) closeHerbier();
+});
+window.addEventListener('keyup', e=>{
+  const k=e.key.toLowerCase();
+  if(k==='arrowleft' || k==='a' || k==='q') keyLeft=false;
+  if(k==='arrowright' || k==='d' || k==='e') keyRight=false;
+});
+$('btnFilter').addEventListener('click', toggleFilter);
+function toggleFilter(){
+  filterOn=!filterOn;
+  $('btnFilter').classList.toggle('active', filterOn);
+  $('btnFilter').textContent = filterOn ? '⛶ Filtre ON' : '⛶ Filtre';
+  toast(filterOn?'Filtre anti-bruit — cône resserré, souffle coupé':'Filtre désactivé — large bande');
+  sfxTick();
+}
+$('btnHerbier').addEventListener('click', toggleHerbier);
+$('btnHelp').addEventListener('click', showHelp);
+$('btnCloseHerbier').addEventListener('click', closeHerbier);
+$('herbier').addEventListener('click', e=>{ if(e.target===$('herbier')) closeHerbier(); });
+$('btnMute').addEventListener('click', toggleMute);
+function toggleMute(){
+  muted=!muted;
+  $('btnMute').textContent=muted?'🔇':'🔊';
+  try{ localStorage.setItem('forgotten-mute', muted?'1':'0'); }catch{}
+  if(muted){ clearOsc(); } else { ensureAC(); if(AC && AC.state==='suspended') AC.resume(); initOscForRue(); }
+  toast(muted?'Son coupé':'Son activé — parabole à l’écoute');
+}
+$('btnReset').addEventListener('click', resetRue);
+function resetRue(){
+  if(!confirm(`Recommencer ${RUES[rueIdx].name} ? Les 3 sons seront à recapturer.`)) return;
+  for(let i=0;i<3;i++) sources[i].found=false;
+  saveProgress(); updateHeader(); initOscForRue(); toast('Rue réinitialisée — trois sons à retrouver');
+  hideOverlay();
+}
+$('btnExport').addEventListener('click', async ()=>{
+  const s=JSON.stringify(SAVE,null,2);
+  try{ await navigator.clipboard.writeText(s); toast('Sauvegarde copiée'); }catch{ prompt('Sauvegarde:', s); }
+});
+$('btnClear').addEventListener('click', ()=>{
+  if(!confirm('Effacer toute progression ? 15 sons à retrouver.')) return;
+  SAVE=defaultSave(); saveSave(SAVE); loadRue(0); updateHeader(); closeHerbier(); toast('Progression effacée');
+});
+
+function attemptCapture(){
+  ensureAC(); if(AC && AC.state==='suspended') AC.resume();
+  if(captureCooldown>0) return;
+  captureCooldown=0.22;
+  const {info,src,value}=bestSignalInfo();
+  tries++; SAVE.tries=tries; saveSave(SAVE); updateHeader();
+  if(!src || !info){
+    toast('Rue déjà recomposée — passe à la suivante'); sfxFail(); return;
+  }
+  // thresholds
+  const need = filterOn? 0.82 : 0.78;
+  const diffNeed = filterOn? 0.16 : 0.20; // ~9° vs 11°
+  if(value >= need && info.diff <= diffNeed){
+    // capture success
+    src.found=true;
+    saveProgress();
+    bursts.push(...Array(16).fill(0).map(()=> ({x:src.x, y:src.y, vx:(Math.random()-0.5)*5, vy:(Math.random()-0.5)*5 -0.4, life:1, r:1.8+Math.random()*2, col: RUES[rueIdx].color }));
+    // also burst at parabole
+    bursts.push(...Array(10).fill(0).map(()=> ({x:parabole.x, y:parabole.y-18, vx:(Math.random()-0.5)*4, vy:(Math.random()-0.5)*3-0.6, life:1, r:1.4+Math.random()*1.6, col:'#7dd3fc'})));
+    sfxCapture();
+    toast(`Capté — ${src.def.emoji} ${src.def.short} · ${src.def.name}`);
+    // check rue complete
+    if(sources.every(s=>s.found)){
+      // street recomposed
+      onRueComplete();
+    } else {
+      // auto init audio gains will mute this source
+      updateHeader();
+      if(oscillators.length) updateAudioGains();
+      // classement submission per capture? spec says classement desc sons – submit total
+      if(caps.classement && atlas && typeof atlas.soumettreScore==='function'){
+        atlas.soumettreScore(SAVE.bestScore, `rue ${rueIdx+1} — ${src.def.short}`).catch(()=>{});
+      }
+    }
+  } else {
+    sfxFail();
+    if(value>0.58){
+      toast(`Signal ${Math.round(value*100)}% — affine encore (${Math.round(info.diff*180/Math.PI)}° d’écart)`);
+    } else if(value>0.32){
+      toast(`Frémissement ${Math.round(value*100)}% — balaie plus lentement`);
+    } else {
+      toast('Souffle seulement — vise la rue, écoute le spectrogramme');
+    }
+    // small bump on parabole
+    bursts.push({x:parabole.x + Math.sin(Date.now()*0.01)*6, y:parabole.y-14, vx:(Math.random()-0.5)*2, vy:-1, life:0.45, r:2, col:'#475569'});
+  }
+  updateHeader();
+}
+
+// --- Update ------------------------------------------------------------
+function update(dt){
+  if(paused) return;
+  streetAnim+=dt;
+  // keyboard steering
+  if(keyLeft) parabole.targetAngle -= 0.018;
+  if(keyRight) parabole.targetAngle += 0.018;
+  parabole.targetAngle = Math.max(-1.29, Math.min(1.29, parabole.targetAngle)); // +-74°
+  // smooth
+  parabole.angle += (parabole.targetAngle - parabole.angle) * (filterOn?0.13:0.18);
+  // capture cooldown
+  if(captureCooldown>0) captureCooldown-=dt;
+  // bursts
+  for(let i=bursts.length-1;i>=0;i--){ const b=bursts[i]; b.x+=b.vx; b.y+=b.vy; b.vy+=0.14; b.vx*=0.995; b.life-=dt*1.9; if(b.life<=0) bursts.splice(i,1); }
+  // spectrogram history push
+  {
+    const col=new Float32Array(SPEC_BINS);
+    const noiseFloor = filterOn ? 0.04 : 0.11;
+    for(let b=0;b<SPEC_BINS;b++) col[b]= noiseFloor + Math.random()*0.03;
+    // each source contributes
+    for(let i=0;i<sources.length;i++){
+      const src=sources[i];
+      if(src.found) continue;
+      const info=signalForSource(src);
+      if(info.signal<0.06) continue;
+      // map freq 60..1000 to bin 0..SPEC_BINS-1 (log scale)
+      const f=src.def.freq;
+      const norm = (Math.log(f/60)/Math.log(1000/60)); // 0..1
+      let bin = Math.floor(norm*(SPEC_BINS-1));
+      bin = Math.max(0,Math.min(SPEC_BINS-1,bin));
+      // spread to neighbors
+      const sig=info.signal;
+      for(let d=-2; d<=2; d++){
+        const b=bin+d;
+        if(b<0||b>=SPEC_BINS) continue;
+        const spread = Math.exp(-(d*d)*0.9);
+        col[b] = Math.max(col[b], sig*0.92*spread + Math.random()*0.02);
+      }
+    }
+    // filter also reduces overall noise when on
+    if(filterOn){
+      for(let b=0;b<SPEC_BINS;b++) if(col[b]<0.18) col[b]*=0.55;
+    }
+    spectroHistory.push(col);
+    if(spectroHistory.length>SPEC_COLS) spectroHistory.shift();
+  }
+  // best signal for HUD
+  const best=bestSignalInfo();
+  bestSig = best.value||0;
+  // live dot
+  liveDot.classList.toggle('live', bestSig>0.12);
+  sigText.textContent=`signal ${Math.round(bestSig*100)}%`;
+  sigText.style.color = bestSig>0.78? '#f59e0b' : bestSig>0.45? '#7dd3fc' : '#94a3b8';
+  // update audio gains occasional
+  if(AC && !muted && oscillators.length) updateAudioGains();
+  // subtle auto-save pulse
+}
+
+function onRueComplete(){
+  saveProgress();
+  updateHeader();
+  if(caps.classement && atlas && typeof atlas.soumettreScore==='function'){
+    atlas.soumettreScore(SAVE.bestScore, `rue ${rueIdx+1} — ${RUES[rueIdx].name}`).then(()=> toast('Score au classement 🎙️')).catch(()=>{});
+  }
+  sfxStreet();
+  for(let i=0;i<24;i++) bursts.push({x:parabole.x, y:parabole.y-20, vx:(Math.random()-0.5)*6, vy:(Math.random()-0.5)*6-0.6, life:1, r:2+Math.random()*2, col: RUES[rueIdx].color});
+  const doneRues = SAVE.rues.filter(v=>v===3).length;
+  if(doneRues===5){
+    setTimeout(showFinalWin, 620);
+  } else {
+    setTimeout(showRueWin, 520);
+  }
+}
+
+// --- Draw --------------------------------------------------------------
+function draw(){
+  g.setTransform(DPR,0,0,DPR,0,0);
+  g.clearRect(0,0,W,H);
+  const t=Date.now()*0.001;
+  // sky gradient
+  const sky=g.createLinearGradient(0,0,0,140);
+  sky.addColorStop(0,'#0f172a');
+  sky.addColorStop(0.55,'#1e293b');
+  sky.addColorStop(1,'#334155');
+  g.fillStyle=sky; g.fillRect(0,0,W,140);
+  // distant lights/horizon
+  g.save(); g.globalAlpha=0.9;
+  for(let i=0;i<18;i++){
+    const x=(i*53 + 17)%W;
+    const y= 78 + Math.sin(i*1.7)*8 + Math.sin(t*0.2+i)*2;
+    const lit = (i+rueIdx*3)%4!==0;
+    g.fillStyle = lit ? '#fde68a' : '#1e293b';
+    if(lit){ g.shadowColor='#f59e0b'; g.shadowBlur=6; }
+    g.fillRect(x, y, 6 + (i%3)*2, 10 + (i%2)*6);
+    g.shadowBlur=0;
+    if(lit && Math.random()<0.04){ g.fillStyle='rgba(253,230,138,0.9)'; g.fillRect(x+2,y+3,2,2); }
+  }
+  g.restore();
+  // subtle stars
+  g.save(); g.globalAlpha=0.45; g.fillStyle='#e2e8f0';
+  for(let i=0;i<28;i++){
+    const x=(i*97 + 41)%W, y=(i*37)%56;
+    const tw=Math.sin(t*1.1+i)*0.5+0.5;
+    g.globalAlpha=0.22+tw*0.22;
+    g.fillRect(x,y,1.2,1.2);
+  }
+  g.restore();
+  // road trapezoid
+  const roadTopY=122, roadBotY=H;
+  const roadTopHalf=76, roadBotHalf= W*0.36;
+  const roadCx=W/2;
+  g.fillStyle='#0f172a';
+  g.beginPath();
+  g.moveTo(roadCx - roadBotHalf, roadBotY);
+  g.lineTo(roadCx + roadBotHalf, roadBotY);
+  g.lineTo(roadCx + roadTopHalf, roadTopY);
+  g.lineTo(roadCx - roadTopHalf, roadTopY);
+  g.closePath(); g.fill();
+  // road asphalt inner
+  g.fillStyle='#1e293b';
+  g.beginPath();
+  g.moveTo(roadCx - roadBotHalf+14, roadBotY);
+  g.lineTo(roadCx + roadBotHalf-14, roadBotY);
+  g.lineTo(roadCx + roadTopHalf-6, roadTopY);
+  g.lineTo(roadCx - roadTopHalf+6, roadTopY);
+  g.closePath(); g.fill();
+  // center dashed line perspective
+  g.save(); g.strokeStyle='rgba(226,232,240,0.28)'; g.lineWidth=1.2; g.setLineDash([10,14]); g.lineDashOffset= -(t*26)%24;
+  g.beginPath(); g.moveTo(roadCx, roadBotY-10); g.lineTo(roadCx, roadTopY+10); g.stroke(); g.setLineDash([]);
+  g.restore();
+  // sidewalks
+  g.fillStyle='#334155';
+  // left sidewalk
+  g.beginPath();
+  g.moveTo(roadCx - roadTopHalf, roadTopY);
+  g.lineTo(roadCx - roadTopHalf -18, roadTopY);
+  g.lineTo(roadCx - roadBotHalf -10, roadBotY);
+  g.lineTo(roadCx - roadBotHalf, roadBotY);
+  g.closePath(); g.fill();
+  // right sidewalk
+  g.beginPath();
+  g.moveTo(roadCx + roadTopHalf, roadTopY);
+  g.lineTo(roadCx + roadTopHalf +18, roadTopY);
+  g.lineTo(roadCx + roadBotHalf +10, roadBotY);
+  g.lineTo(roadCx + roadBotHalf, roadBotY);
+  g.closePath(); g.fill();
+  // building facades along sides (simple rectangles with windows)
+  // left buildings
+  const buildingCols = RUES[rueIdx].color;
+  for(let side=-1; side<=1; side+=2){
+    for(let i=0;i<6;i++){
+      const depth=(i*0.16+0.08)+ Math.sin(i*0.8)*0.02; // 0..1 along road
+      const y = roadBotY - depth*(roadBotY - roadTopY);
+      const roadHalfAtY = roadBotHalf - depth*(roadBotHalf - roadTopHalf);
+      const xRoad = side===-1 ? roadCx - roadHalfAtY : roadCx + roadHalfAtY;
+      const bw = 46 + (1-depth)*22;
+      const bh = 36 + (1-depth)*28;
+      const bx = side===-1 ? xRoad - bw -10 : xRoad +10;
+      const by = y - bh + 6;
+      // shadow
+      g.fillStyle='rgba(0,0,0,0.18)'; g.fillRect(bx+3,by+4,bw,bh);
+      g.fillStyle = side===-1 ? '#0f172a' : '#1e293b';
+      if(i%2===0) g.fillStyle = '#111827';
+      g.fillRect(bx,by,bw,bh);
+      g.strokeStyle='#1e293b'; g.lineWidth=1; g.strokeRect(bx,by,bw,bh);
+      // cornice
+      g.fillStyle=buildingCols; g.globalAlpha=0.18; g.fillRect(bx,by,bw,4); g.globalAlpha=1;
+      // windows 2x2
+      const winW= bw*0.22, winH= bh*0.22;
+      for(let wy=0; wy<2; wy++){
+        for(let wx=0; wx<2; wx++){
+          const wx0 = bx + 8 + wx*(winW+9);
+          const wy0 = by + 10 + wy*(winH+8);
+          const isLit = ((i*2+wy+wx+rueIdx)%3)!==0;
+          // check if source is behind this window? highlight if source near this building position
+          let windowHighlight=false;
+          for(const src of sources){
+            if(src.found) continue;
+            const info=signalForSource(src);
+            // if source roughly at this building's position, highlight?
+            const dW=Math.hypot(src.x - (wx0+winW/2), src.y - (wy0+winH/2));
+            if(dW<34 && info.signal>0.55) windowHighlight=true;
+          }
+          if(windowHighlight){ g.fillStyle='rgba(56,189,248,0.28)'; g.fillRect(wx0-2,wy0-2,winW+4,winH+4); }
+          g.fillStyle= isLit ? '#fef3c7' : '#0b1220';
+          if(isLit){ g.shadowColor='#fde68a'; g.shadowBlur=6; } else g.shadowBlur=0;
+          g.fillRect(wx0,wy0,winW,winH);
+          g.shadowBlur=0;
+          g.strokeStyle='rgba(51,65,85,0.9)'; g.strokeRect(wx0,wy0,winW,winH);
+          // cross
+          g.strokeStyle='rgba(15,23,42,0.35)'; g.beginPath(); g.moveTo(wx0+winW/2,wy0); g.lineTo(wx0+winW/2,wy0+winH); g.moveTo(wx0,wy0+winH/2); g.lineTo(wx0+winW,wy0+winH/2); g.stroke();
+        }
+      }
+    }
+  }
+  // lampposts along road edges
+  for(let i=0;i<4;i++){
+    const depth=0.18+i*0.22;
+    const y= roadBotY - depth*(roadBotY - roadTopY);
+    const half= roadBotHalf - depth*(roadBotHalf - roadTopHalf);
+    for(const side of [-1,1]){
+      const x= roadCx + side* (half + 8);
+      g.fillStyle='#0f172a'; g.fillRect(x-2, y-28, 3, 28);
+      g.fillStyle='#fde68a'; g.shadowColor='#f59e0b'; g.shadowBlur= (depth>0.5?4:6); g.globalAlpha=0.95;
+      g.beginPath(); g.arc(x, y-30, 5,0,Math.PI*2); g.fill(); g.shadowBlur=0; g.globalAlpha=1;
+      // light cone
+      g.fillStyle='rgba(253,224,71,0.07)'; g.beginPath(); g.moveTo(x, y-30); g.lineTo(x-18, y+2); g.lineTo(x+18, y+2); g.closePath(); g.fill();
+    }
+  }
+  // draw sources (hidden but hint)
+  for(const src of sources){
+    const isCaptured=src.found;
+    const info=signalForSource(src);
+    // if captured: show icon pinned where it was, with check
+    if(isCaptured){
+      g.save(); g.translate(src.x, src.y);
+      // pin shadow
+      g.fillStyle='rgba(0,0,0,0.22)'; g.beginPath(); g.ellipse(0,6,14,5,0,0,Math.PI*2); g.fill();
+      // capsule background
+      g.fillStyle='#0f172a'; g.strokeStyle=RUES[rueIdx].color; g.lineWidth=1.6;
+      roundRect(g,-26,-18,52,26,12); g.fill(); g.stroke();
+      g.fillStyle='#f8fafc'; g.font='700 13px system-ui'; g.textAlign='center'; g.textBaseline='middle'; g.fillText(src.def.emoji,0,-6);
+      g.fillStyle='#94a3b8'; g.font='700 8px ui-sans-system'; g.fillText('capté',0,6); g.textAlign='left';
+      g.restore();
+      continue;
+    }
+    // not captured: draw faint heat hint when signal moderate
+    const sig=info.signal;
+    if(sig>0.22){
+      const alpha = Math.min(0.78, 0.12 + sig*0.58);
+      const r = 14 + sig*12 + Math.sin(t*2.4 + src.pulse)*2;
+      g.save(); g.globalAlpha=alpha;
+      // outer glow
+      const grad=g.createRadialGradient(src.x, src.y, 2, src.x, src.y, r+10);
+      grad.addColorStop(0, RUES[rueIdx].color + 'AA');
+      grad.addColorStop(0.45, RUES[rueIdx].color + '44');
+      grad.addColorStop(1, 'transparent');
+      g.fillStyle=grad; g.beginPath(); g.arc(src.x, src.y, r+10,0,Math.PI*2); g.fill();
+      // core dot pulsing
+      g.globalAlpha=0.95;
+      g.fillStyle='#f8fafc'; g.beginPath(); g.arc(src.x, src.y, 2.2 + sig*2,0,Math.PI*2); g.fill();
+      // subtle ring
+      g.strokeStyle=RUES[rueIdx].color; g.lineWidth=1.2; g.globalAlpha=0.65; g.beginPath(); g.arc(src.x, src.y, r,0,Math.PI*2); g.stroke();
+      g.restore();
+      // signal percentage label when strong
+      if(sig>0.58){
+        g.fillStyle='rgba(15,23,42,0.88)'; g.strokeStyle='rgba(56,189,248,0.5)'; g.lineWidth=1;
+        const txt=Math.round(sig*100)+'%';
+        const tw=g.measureText(txt).width;
+        // need measure with font set: set font before
+        g.font='700 10px ui-sans-system'; const tw2=g.measureText(txt).width;
+        const bx=src.x - tw2/2 -6, by=src.y - r -18;
+        roundRect(g,bx,by,tw2+12,14,7); g.fill(); g.stroke();
+        g.fillStyle='#7dd3fc'; g.textAlign='center'; g.textBaseline='middle'; g.fillText(txt, src.x, by+7); g.textAlign='left';
+      }
+    } else {
+      // very faint hint dot for debugging? keep invisible unless filter? Actually keep invisible to make challenge.
+      // draw tiny subtle dark dot only if filter is on and signal >0.08? no.
+    }
+  }
+  // parabole cone of listening
+  g.save();
+  g.translate(parabole.x, parabole.y);
+  g.rotate(parabole.angle);
+  const coneLen= 420, coneHalf= filterOn?0.42:0.62;
+  // gradient wedge
+  const wedgeGrad=g.createRadialGradient(0,-10,10, 0,-10,coneLen);
+  wedgeGrad.addColorStop(0,'rgba(56,189,248,0.14)');
+  wedgeGrad.addColorStop(0.55,'rgba(56,189,248,0.06)');
+  wedgeGrad.addColorStop(1,'rgba(56,189,248,0.00)');
+  g.fillStyle=wedgeGrad;
+  g.beginPath();
+  g.moveTo(0,-12);
+  g.lineTo(Math.sin(-coneHalf)*coneLen, -Math.cos(-coneHalf)*coneLen -12);
+  g.lineTo(Math.sin(coneHalf)*coneLen, -Math.cos(coneHalf)*coneLen -12);
+  g.closePath(); g.fill();
+  // cone border lines
+  g.strokeStyle= filterOn?'rgba(56,189,248,0.32)':'rgba(56,189,248,0.18)';
+  g.lineWidth=1; g.setLineDash(filterOn?[6,4]:[2,6]);
+  g.beginPath(); g.moveTo(0,-12); g.lineTo(Math.sin(-coneHalf)*coneLen*0.94, -Math.cos(-coneHalf)*coneLen*0.94 -12); g.stroke();
+  g.beginPath(); g.moveTo(0,-12); g.lineTo(Math.sin(coneHalf)*coneLen*0.94, -Math.cos(coneHalf)*coneLen*0.94 -12); g.stroke();
+  g.setLineDash([]);
+  g.restore();
+
+  // parabole dish itself (at bottom)
+  g.save(); g.translate(parabole.x, parabole.y);
+  g.rotate(parabole.angle);
+  // shadow on road
+  g.fillStyle='rgba(0,0,0,0.28)'; g.beginPath(); g.ellipse(0,10,30,8,0,0,Math.PI*2); g.fill();
+  // handle / base
+  g.fillStyle='#0f172a'; g.strokeStyle='#334155'; g.lineWidth=1.2;
+  roundRect(g,-14,4,28,14,4); g.fill(); g.stroke();
+  g.fillStyle='#475569'; g.fillRect(-2,14,4,12);
+  // dish outer
+  g.fillStyle='#1e293b'; g.strokeStyle='#38bdf8'; g.lineWidth=1.4;
+  g.beginPath(); g.arc(0,-10,28, Math.PI, 0); g.closePath(); g.fill(); g.stroke();
+  // dish inner gradient
+  const dishGrad=g.createRadialGradient(0,-10,4, 0,-10,28);
+  dishGrad.addColorStop(0,'#e0f2fe');
+  dishGrad.addColorStop(0.26,'#7dd3fc');
+  dishGrad.addColorStop(0.62,'#0ea5e9');
+  dishGrad.addColorStop(1,'#1e293b');
+  g.fillStyle=dishGrad; g.globalAlpha=0.96; g.beginPath(); g.arc(0,-10,24, Math.PI, 0); g.closePath(); g.fill(); g.globalAlpha=1;
+  // rim highlight
+  g.strokeStyle='rgba(224,242,254,0.9)'; g.lineWidth=1; g.beginPath(); g.arc(0,-10,28, Math.PI,0); g.stroke();
+  // center mic
+  g.fillStyle='#0f172a'; g.strokeStyle='#e2e8f0'; g.lineWidth=1;
+  g.beginPath(); g.arc(0,-10,6,0,Math.PI*2); g.fill(); g.stroke();
+  g.fillStyle='#38bdf8'; g.beginPath(); g.arc(0,-10,2.4,0,Math.PI*2); g.fill();
+  // direction notch
+  g.fillStyle='#f59e0b'; g.fillRect(-1.2,-34,2.4,10);
+  // angle readout small
+  g.rotate(-parabole.angle); // back to screen
+  g.fillStyle='rgba(15,23,42,0.88)'; g.strokeStyle='rgba(51,65,85,0.9)'; g.lineWidth=1;
+  const degTxt = Math.round(parabole.angle*180/Math.PI)+'°';
+  g.font='700 10px ui-sans-system'; const tw3=g.measureText(degTxt).width;
+  roundRect(g,-tw3/2-6, -52, tw3+12,16,8); g.fill(); g.stroke();
+  g.fillStyle='#e2e8f0'; g.textAlign='center'; g.textBaseline='middle'; g.fillText(degTxt,0,-44); g.textAlign='left';
+  g.restore();
+
+  // signal bar at bottom (above parabole)
+  const barW= 340, barH=10, barX= W/2 - barW/2, barY= H-22;
+  g.fillStyle='rgba(15,23,42,0.92)'; g.strokeStyle='#334155'; g.lineWidth=1;
+  roundRect(g,barX,barY,barW,barH,5); g.fill(); g.stroke();
+  // fill
+  const fillW = Math.max(0, Math.min(1,bestSig)) * (barW-4);
+  const barGrad=g.createLinearGradient(barX,0,barX+barW,0);
+  barGrad.addColorStop(0,'#334155');
+  barGrad.addColorStop(0.45,'#0ea5e9');
+  barGrad.addColorStop(0.78,'#38bdf8');
+  barGrad.addColorStop(1,'#f59e0b');
+  g.fillStyle=barGrad;
+  roundRect(g,barX+2,barY+2,fillW,barH-4,4); g.fill();
+  // ticks
+  g.fillStyle='rgba(255,255,255,0.18)';
+  for(let i=1;i<4;i++){ const x=barX+ (barW/4)*i; g.fillRect(x,barY+2,1,barH-4); }
+  // capture threshold marker
+  const thr = filterOn?0.82:0.78;
+  const thrX = barX+2 + thr*(barW-4);
+  g.fillStyle='#f59e0b'; g.fillRect(thrX-1,barY-3,2,barH+6);
+  g.fillStyle='rgba(15,23,42,0.95)'; g.font='700 8px ui-sans-system'; g.textAlign='center'; g.fillText('CAPTURE', thrX, barY-8);
+  g.textAlign='left';
+  // label left
+  g.fillStyle='#94a3b8'; g.font='700 8px ui-sans-system'; g.fillText('BRUIT', barX, barY-8);
+  g.fillStyle='#7dd3fc'; g.textAlign='right'; g.fillText('SIGNAL', barX+barW, barY-8); g.textAlign='left';
+  // hint below bar if high
+  if(bestSig>0.78){
+    g.fillStyle='#f59e0b'; g.font='700 10px ui-sans-system'; g.textAlign='center'; g.fillText('● ESPACE pour capturer', W/2, barY-18); g.textAlign='left';
+  } else if(bestSig>0.42){
+    g.fillStyle='rgba(125,211,252,0.95)'; g.font='600 10px ui-sans-system'; g.textAlign='center'; g.fillText('affine — signal monte', W/2, barY-18); g.textAlign='left';
+  }
+
+  // spectrogram box (top) - waterfall
+  const specW= 360, specH= 84, specX= W/2 - specW/2, specY= 34;
+  g.fillStyle='rgba(15,23,42,0.92)'; g.strokeStyle='#334155'; g.lineWidth=1;
+  roundRect(g,specX,specY,specW,specH,10); g.fill(); g.stroke();
+  // title inside
+  g.fillStyle='rgba(148,163,184,0.9)'; g.font='600 8px ui-sans-system'; g.textAlign='center'; g.fillText('SPECTROGRAMME · 60 Hz — 1 kHz', specX+specW/2, specY+10); g.textAlign='left';
+  // draw waterfall
+  const innerX=specX+8, innerY=specY+16, innerW=specW-16, innerH=specH-24;
+  g.save(); g.beginPath(); roundRect(g,innerX,innerY,innerW,innerH,6); g.clip();
+  // background grid
+  g.fillStyle='#0f172a'; g.fillRect(innerX,innerY,innerW,innerH);
+  g.strokeStyle='rgba(51,65,85,0.22)'; g.lineWidth=0.6;
+  for(let i=1;i<4;i++){ const yy=innerY + innerH/4*i; g.beginPath(); g.moveTo(innerX,yy); g.lineTo(innerX+innerW,yy); g.stroke(); }
+  // columns
+  const colW = innerW / SPEC_COLS;
+  const rowH = innerH / SPEC_BINS;
+  for(let cx=0; cx<spectroHistory.length; cx++){
+    const col=spectroHistory[cx];
+    const x= innerX + cx*colW;
+    for(let b=0;b<SPEC_BINS;b++){
+      const v=col[b];
+      if(v<0.06) continue;
+      // map y: low freq at bottom, high at top -> invert
+      const y = innerY + innerH - (b+1)*rowH;
+      const alpha = Math.min(1, 0.18 + v*0.95);
+      // color interpolation: dark -> cyan -> gold at peak
+      let colStyle;
+      if(v<0.45) colStyle=`rgba(56,189,248,${alpha*0.9})`;
+      else if(v<0.72) colStyle=`rgba(125,211,252,${alpha})`;
+      else colStyle=`rgba(245,158,11,${alpha})`;
+      g.fillStyle=colStyle;
+      // height of cell slightly overlap
+      g.fillRect(x, y, colW+0.6, rowH+0.8);
+      // glow for peak
+      if(v>0.72){ g.shadowColor='#f59e0b'; g.shadowBlur=6; g.fillRect(x+colW/2-0.5,y,1,rowH); g.shadowBlur=0; }
+    }
+  }
+  g.restore();
+  // border inner
+  g.strokeStyle='rgba(51,65,85,0.5)'; g.lineWidth=1; roundRect(g,innerX,innerY,innerW,innerH,6); g.stroke();
+  // freq labels
+  g.fillStyle='rgba(100,116,139,0.85)'; g.font='600 7px ui-sans-system';
+  g.fillText('60', innerX, innerY+innerH-2);
+  g.textAlign='right'; g.fillText('1k', innerX+innerW, innerY+8); g.textAlign='left';
+  // filter badge inside spectro
+  if(filterOn){
+    g.fillStyle='#38bdf8'; g.strokeStyle='#0ea5e9'; g.lineWidth=1;
+    roundRect(g, specX+specW-62, specY+6, 54,14,7); g.fill(); g.stroke();
+    g.fillStyle='#0f172a'; g.font='700 8px ui-sans-system'; g.textAlign='center'; g.fillText('FILTRE ON', specX+specW-35, specY+15); g.textAlign='left';
+  }
+  // bursts (capture particles)
+  for(const b of bursts){
+    g.globalAlpha=Math.max(0,b.life)*0.92; g.fillStyle=b.col||'#f59e0b'; g.shadowColor=b.col||'#f59e0b'; g.shadowBlur=6;
+    g.beginPath(); g.arc(b.x,b.y,b.r,0,Math.PI*2); g.fill(); g.shadowBlur=0; g.globalAlpha=1;
+  }
+  // top vignette
+  g.fillStyle='rgba(15,23,42,0.10)'; g.fillRect(0,0,W,10);
+}
+
+function roundRect(ctx,x,y,w,h,r){ r=Math.min(r,w/2,h/2); ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+
+// --- Overlays ----------------------------------------------------------
+function show(html){ overlay.innerHTML=html; overlay.style.pointerEvents='auto'; paused=true; }
+function hideOverlay(){ overlay.innerHTML=''; overlay.style.pointerEvents='none'; paused=false; lastT=performance.now(); }
+function showIntro(){
+  const isTouch = matchMedia('(pointer: coarse)').matches;
+  show(`<div class="card" role="dialog" aria-label="Bienvenue">
+    <div class="badge">🎙️ parabole prête</div>
+    <h2>La ville chuchote encore</h2>
+    <p>Cinq rues, trois sons oubliés par rue.<br><b style="color:#7dd3fc">Vise</b> à la parabole, lis le spectrogramme, <b style="color:#f59e0b">capture</b> quand le signal crête.</p>
+    <p style="font-size:11px;color:#94a3b8;margin-top:8px">${isTouch?'Glisse le doigt pour viser, <kbd>Espace</kbd> ou tap pour capturer.':'Souris pour viser, <kbd>← →</kbd> ajuste fin, <kbd>Espace</kbd> capture.'} <kbd>F</kbd> resserre le cône et coupe le souffle.</p>
+    <div class="row">
+      <button class="btn primary" id="btnGo">Écouter</button>
+      <button class="btn" id="btnHow">Détails</button>
+    </div>
+    <div class="hint">Sauvegarde : ${caps.progression?'compte Atlas':'mémoire locale'} · Filtre anti-bruit inclus</div>
+  </div>`);
+  $('btnGo')?.addEventListener('click', ()=>{ SAVE.seenIntro=true; saveSave(SAVE); hideOverlay(); ensureAC(); if(AC && AC.state==='suspended') AC.resume(); initOscForRue(); toast('Balaie la rue — le spectro s’allume 🎧'); });
+  $('btnHow')?.addEventListener('click', showHelp);
+}
+function showHelp(){
+  show(`<div class="card" role="dialog" aria-label="Aide">
+    <div class="badge">✦ mode d’emploi</div>
+    <h2>Comment collecter ?</h2>
+    <div style="text-align:left;font-size:12px;color:#cbd5e1;line-height:1.55;margin:8px 0">
+      <b style="color:#7dd3fc">Viser :</b> souris / doigt ou <kbd>← →</kbd>. La parabole pivote, le cône bleu montre la zone écoutée.<br>
+      <b style="color:#7dd3fc">Spectrogramme :</b> l’axe vertical = fréquences (60 Hz en bas, 1 kHz en haut). Une bande claire = un son dans l’axe. Plus elle est vive et plus le signal est fort.<br>
+      <b style="color:#f59e0b">Signal :</b> barre en bas. Au-delà du trait <b>capture</b>, <kbd>Espace</kbd> fige le son. En dessous, ça reste du souffle.<br>
+      <b style="color:#7dd3fc">Filtre <kbd>F</kbd> :</b> resserre le cône, coupe le bruit — indispensable pour isoler deux sons proches.<br>
+      <b>Rues :</b> 5 en tout, 3 sons chacune. Une rue recomposée rejoue ses 3 sons mêlés. <kbd>1-5</kbd> change de rue, <kbd>H</kbd> collection.
+    </div>
+    <div class="row">
+      <button class="btn primary" id="btnOk">Compris</button>
+      <button class="btn" id="btnHerb2">Collection</button>
+    </div>
+  </div>`);
+  $('btnOk')?.addEventListener('click', hideOverlay);
+  $('btnHerb2')?.addEventListener('click', ()=>{ hideOverlay(); openHerbier(); });
+}
+function showRueWin(){
+  const rue=RUES[rueIdx];
+  const total=SAVE.bestScore;
+  const nextIdx = rueIdx<4 ? rueIdx+1 : -1;
+  const next = nextIdx!==-1 ? RUES[nextIdx] : null;
+  const isLast = SAVE.rues.every(v=>v===3);
+  show(`<div class="card" role="dialog" aria-label="Rue recomposée">
+    <div class="badge">✦ rue recomposée</div>
+    <h2 style="color:#f8fafc">${rue.name} — captée</h2>
+    <p>Trois sons fixés. La bande de la rue est prête à réécouter.<br><span style="color:#7dd3fc">${rue.sounds.map(s=>s.emoji+' '+s.short).join(' · ')}</span></p>
+    <div style="margin:10px auto 0;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+      ${rue.sounds.map(s=> `<span style="width:42px;height:42px;border-radius:10px;background:#0f172a;border:1px solid #334155;display:grid;place-items:center;font-size:18px" title="${s.name}">${s.emoji}</span>`).join('')}
+    </div>
+    <p style="margin-top:8px;color:#94a3b8;font-size:11px">${total}/15 sons · ${SAVE.rues.filter(v=>v===3).length}/5 rues</p>
+    <div class="row">
+      ${isLast ? `<button class="btn primary" id="btnFinal">Ville recomposée</button>` : next ? `<button class="btn primary" id="btnNext">${next.name} →</button>` : `<button class="btn primary" id="btnColl">Collection</button>`}
+      <button class="btn" id="btnReplay">Réécouter la bande</button>
+      <button class="btn small ghost" id="btnToColl">Collection</button>
+      ${caps.classement? `<button class="btn small" id="btnLB">Classement</button>`:''}
+    </div>
+  </div>`);
+  $('btnNext')?.addEventListener('click', ()=>{ loadRue(nextIdx); hideOverlay(); });
+  $('btnColl')?.addEventListener('click', ()=>{ hideOverlay(); openHerbier(); });
+  $('btnFinal')?.addEventListener('click', showFinalWin);
+  $('btnReplay')?.addEventListener('click', ()=>{
+    // replay street band: play three tones together
+    ensureAC(); if(AC && AC.state==='suspended') AC.resume();
+    rue.sounds.forEach((snd,i)=> tone(snd.freq,0.9, snd.type, 0.09, i*0.14));
+    toast('Bande — 3 sons mêlés ♪');
+  });
+  $('btnToColl')?.addEventListener('click', ()=>{ hideOverlay(); openHerbier(); });
+  $('btnLB')?.addEventListener('click', openLB);
+}
+function showFinalWin(){
+  const total=SAVE.bestScore;
+  show(`<div class="card" role="dialog" aria-label="Ville recomposée">
+    <div class="badge">✦ 15/15 — ville recomposée</div>
+    <h2>La ville respire de nouveau</h2>
+    <p>Quinze sons oubliés, cinq rues rendues.<br>De la tasse au tram sur zinc, plus un souffle ne se perd.</p>
+    <div style="margin:8px auto 0;display:flex;gap:6px;justify-content:center;flex-wrap:wrap">
+      ${RUES.map((r,i)=> `<span style="padding:4px 8px;border-radius:999px;background:${SAVE.rues[i]===3?'#0ea5e9':'#1e293b'};color:${SAVE.rues[i]===3?'#fff':'#94a3b8'};border:1px solid #334155;font-size:10px;font-weight:800">${i+1}· ${r.name.replace('Rue ','')}</span>`).join('')}
+    </div>
+    <p style="margin:8px 0 0;color:#7dd3fc;font-size:11px">${total} sons · ${tries} essais · filtre ${filterOn?'ON':'OFF'}</p>
+    <div class="row">
+      <button class="btn primary" id="btnRevoir">Collection</button>
+      <button class="btn" id="btnEcouter">Réécouter tout</button>
+      <button class="btn small ghost" id="btnRestartAll">Tout recommencer</button>
+      ${caps.classement? `<button class="btn small" id="btnLB2">Classement</button>`:''}
+    </div>
+    <div class="hint">Merci d’avoir tendu l’oreille.</div>
+  </div>`);
+  sfxStreet();
+  $('btnRevoir')?.addEventListener('click', ()=>{ hideOverlay(); openHerbier(); });
+  $('btnEcouter')?.addEventListener('click', ()=>{
+    ensureAC(); if(AC && AC.state==='suspended') AC.resume();
+    let t=0; RUES.forEach(r=> r.sounds.forEach(s=>{ tone(s.freq,0.62, s.type, 0.08, t); t+=0.13; }));
+    toast('15 sons — la ville ♪');
+  });
+  $('btnRestartAll')?.addEventListener('click', ()=>{
+    if(!confirm('Effacer et recommencer tout ?')) return;
+    SAVE=defaultSave(); saveSave(SAVE); loadRue(0); hideOverlay(); toast('Retour rue 1');
+  });
+  $('btnLB2')?.addEventListener('click', openLB);
+}
+async function openLB(){
+  if(!atlas || !caps.classement) return toast('Classement hors ligne — connecte-toi sur Atlas');
+  try{
+    const lb=await atlas.classement(20);
+    const entries=lb?.entrees||lb?.entries||[];
+    const lines=entries.map((e,i)=> `${i+1}. ${e.pseudo||e.name||'—'} — ${e.score} ${(lb.unite||'sons')}`).join('\n');
+    alert('Classement — '+(lb?.titre||'Sons captés')+'\n'+(lines||'Pas encore de scores — sois le premier 🎙️'));
+  }catch{ toast('Classement indisponible'); }
+}
+function openHerbier(){
+  const grid=$('herbGrid'); grid.innerHTML='';
+  RUES.forEach((rue,i)=>{
+    const cnt=SAVE.rues[i]||0;
+    const done=cnt===3;
+    const detail = (SAVE.ruesDetail && SAVE.ruesDetail[i]) || [false,false,false];
+    const d=document.createElement('div'); d.className='tile'+(done?' done':'');
+    d.innerHTML=`
+      <div class="thumb" style="background:linear-gradient(180deg,#0f172a,#1e293b)">
+        <div style="display:flex;gap:6px;align-items:center">
+          ${rue.sounds.map((s,si)=> `<div style="width:42px;height:42px;border-radius:10px;background:${detail[si]?'#0ea5e9':'#0f172a'};border:1px solid ${detail[si]?'#38bdf8':'#334155'};display:grid;place-items:center;font-size:18px;opacity:${detail[si]?1:0.45};box-shadow:${detail[si]?'0 4px 10px #38bdf822':'none'}">${detail[si]?s.emoji:'○'}</div>`).join('')}
+        </div>
+        <span style="position:absolute;right:8px;top:8px;background:${done?'#38bdf8':'#0f172a'};color:${done?'#0f172a':'#7dd3fc'};border:1px solid #334155;font-size:10px;font-weight:800;padding:2px 6px;border-radius:999px">${cnt}/3</span>
+      </div>
+      <div class="tag">Rue ${i+1} — ${rue.sub}</div>
+      <h4>${rue.name}</h4>
+      <p>${rue.sounds.map(s=> s.emoji+' '+s.short).join(' · ')} — ${done?'rue recomposée ✨': cnt? `${cnt}/3 captés`:'à écouter'}</p>
+      <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap">
+        ${rue.sounds.map((s,si)=> `<span style="font-size:10px;padding:2px 6px;border-radius:999px;background:${detail[si]?'#1e293b':'transparent'};border:1px solid ${detail[si]?'#334155':'#1e293b'};color:${detail[si]?'#e2e8f0':'#64748b'}">${s.emoji} ${s.short} ${detail[si]?'✓':''}</span>`).join('')}
+      </div>
+      <button class="btn small" data-go="${i}" style="margin-top:8px">${done?'Rejouer':'Écouter'} ${rue.name.replace('Rue ','')}</button>
+    `;
+    grid.appendChild(d);
+  });
+  grid.querySelectorAll('[data-go]').forEach(b=>{
+    b.addEventListener('click', ()=>{ const idx=parseInt(b.getAttribute('data-go'),10); loadRue(idx); closeHerbier(); });
+  });
+  $('herbier').classList.add('open'); $('herbier').setAttribute('aria-hidden','false'); paused=true;
+}
+function closeHerbier(){ $('herbier').classList.remove('open'); $('herbier').setAttribute('aria-hidden','true'); paused=false; lastT=performance.now(); }
+function toggleHerbier(){ if($('herbier').classList.contains('open')) closeHerbier(); else openHerbier(); }
+
+// --- DPI & resize ------------------------------------------------------
+function resize(){ DPR=Math.min(2, window.devicePixelRatio||1); c.width=900*DPR; c.height=580*DPR; c.style.width='100%'; c.style.height='100%'; parabole.x=W/2; parabole.y=H-46; }
+window.addEventListener('resize', resize); resize();
+
+// --- Main loop ---------------------------------------------------------
+function loop(ts){
+  if(!lastT) lastT=ts;
+  const dt=Math.min(0.033, (ts-lastT)/1000); lastT=ts;
+  update(dt); draw(); requestAnimationFrame(loop);
+}
+(function init(){
+  // init spectro history
+  for(let i=0;i<SPEC_COLS;i++) spectroHistory.push(new Float32Array(SPEC_BINS));
+  updateHeader();
+  if(!SAVE.seenIntro) showIntro();
+  // ensure osc init after first interaction, but try now if muted false and AC allowed?
+  // keep silent until interaction to avoid autoplay block
+  c.tabIndex=0;
+  requestAnimationFrame(loop);
+  // periodic save
+  setInterval(()=>{ saveSave(SAVE); }, 2300);
+  document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='hidden'){ saveSave(SAVE); } });
+  // load atlas delayed
+  setTimeout(()=>{ if(readAtlas()){ try{ const d=atlas.charger(); if(d && Array.isArray(d.rues) && d.rues.join(',')!== SAVE.rues.join(',')){ SAVE={...SAVE,...d}; ensureSaveDetail(); if(SAVE.ruesDetail) sources=generateSourcesForRue(rueIdx); updateHeader(); toast('Progression du compte chargée 🎙️'); } }catch{} } }, 900);
+  // unlock audio on first pointer
+  const unlock=()=>{ ensureAC(); if(AC && AC.state==='suspended') AC.resume(); initOscForRue(); window.removeEventListener('pointerdown', unlock); window.removeEventListener('keydown', unlock); };
+  window.addEventListener('pointerdown', unlock, {once:true});
+  window.addEventListener('keydown', unlock, {once:true});
+})();
+try{ if(caps.progression) saveInfo.textContent='progression · compte Atlas'; }catch{}
+window.__collector={ get SAVE(){return SAVE}, RUES, sources, parabole };
+})();
+</script>
+</body>
+</html>

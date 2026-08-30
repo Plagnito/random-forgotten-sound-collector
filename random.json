@@ -1,0 +1,10 @@
+{
+  "titre": "Le Collecteur de Sons Oubliés",
+  "description": "Parabole en main, capte le tintement d'une tasse, le ronron lointain, recompose une rue entière.",
+  "emoji": "🎙️",
+  "couleur": "#1e293b",
+  "capacites": {
+    "progression": true,
+    "classement": { "sens": "desc", "unite": "sons", "titre": "Sons captés" }
+  }
+}
